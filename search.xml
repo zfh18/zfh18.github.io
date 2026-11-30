@@ -2000,7 +2000,7 @@ wcout &lt;&lt; L&quot;tall&quot;;   // 输出宽字符串
 </ul>
 <h1 id="传输层时间参数"><a href="#传输层时间参数" class="headerlink" title="传输层时间参数"></a>传输层时间参数</h1><p><strong>BS</strong> 与 <strong>STmin</strong> 的大小能够用来评估接收方的接收能力，如果都为0，表示接收方接收能力最强，同时这两个参数会体现在流控帧中。</p>
 <p><img src="https://raw.githubusercontent.com/zfh18/ImgHosting/main/pic/v2-dfecacf53cf5f9d46ebe2bc73e3ebbf2_1440w.jpg" alt="img" title="流控帧结构"></p>
-<p><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130143059117.png" alt="image-20261130143059117" title="传输层时间参数典型应用"></p>
+<p><img src="https://raw.githubusercontent.com/zfh18/ImgHosting/main/pic/20261130164742967.png" alt="传输层时间参数典型应用"></p>
 <ul>
 <li><strong>Block Size</strong> 简称 <strong>BS</strong>，表示接收方在发送流控帧之后，发送方被允许连续发送的最大连续帧数目。如果该值为0，则表示发送连续帧没有限制，如果值为 5，表示发送方最多能连续发送 5 帧 CF 就会继续收到接收方的流控帧。</li>
 <li><strong>STmin</strong>， 接收方发送流控帧之后，发送方发送的连续帧之间的时间最小间隔。如果值为 0，表示对于发送方发送CF的最小时间没有要求。</li>
