@@ -1963,4 +1963,76 @@ wcout &lt;&lt; L&quot;tall&quot;;   // 输出宽字符串
         <tag>AutoSAR NM</tag>
       </tags>
   </entry>
+  <entry>
+    <title>UDS 之时间参数</title>
+    <url>/2026/11/30/UDS-%E4%B9%8B%E6%97%B6%E9%97%B4%E5%8F%82%E6%95%B0/</url>
+    <content><![CDATA[<p>UDS 时间参数分为网络层、传输层、会话层、应用层时间参数。</p>
+<span id="more"></span>
+
+<h1 id="网络层时间参数"><a href="#网络层时间参数" class="headerlink" title="网络层时间参数"></a>网络层时间参数</h1><p>一般要求 (N_Br + N_Ar)&lt;(0.9倍N_Bstimeout) (N_Cs + N_As)&lt;(0.9倍N_Cr timeout)</p>
+<p><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130135659394.png" alt="image-20261130135659394" title="网络层时间参数"><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130141355865.png" alt="image-20261130141355865" title="网络层时间参数典型应用"></p>
+<ul>
+<li>N_As: 发送方从请求发送到发送完成（接收到对应 ACK）的时间间隔。</li>
+<li>N_Ar: 接收方从请求发送到发送完成（接收到对应 ACK）的时间间隔。</li>
+<li>N_Bs: 发送方收到流控帧的时间。可分为 3 种情况：<ul>
+<li>发送方从发送完首帧（FF）到收到流控帧（FC）的时间。</li>
+<li>发送方从发送完连续帧（CF）到收到流控帧（FC）的时间。</li>
+<li>发送方从收到流控帧（FC）（状态为 Wait）到收到下一个流控帧（FC）的时间。</li>
+</ul>
+</li>
+<li>N_Br: 接收方请求发送流控帧的时间。可分为 3 种情况：<ul>
+<li>接收方从收到首帧（FF）到请求发送流控帧（FC）的时间。</li>
+<li>接收方从收到连续帧（CF）到请求发送流控帧（FC）的时间。</li>
+<li>接收方发送完流控帧（FC）（状态为 Wait）到请求发送下一个流控帧（FC）的时间。</li>
+</ul>
+</li>
+<li>N_Cs: 发送方请求发送连续帧（CF）的时间。可分为 2 种情况：<ul>
+<li>发送方从收到流控帧（FC）到请求发送连续帧（CF）的时间。</li>
+<li>发送方从发送完连续帧（CF）到请求发送下一帧连续帧（CF）的时间。</li>
+</ul>
+</li>
+<li>N_Cr: 接收方收到下一个连续帧（CF）的时间。可分为 2 种情况：<ul>
+<li>接收方从发送完流控帧（FC）到收到连续帧（CF）的时间。</li>
+<li>接收方从收到连续帧（CF）到收到下一帧连续帧（CF）的时间。</li>
+</ul>
+</li>
+</ul>
+<h1 id="传输层时间参数"><a href="#传输层时间参数" class="headerlink" title="传输层时间参数"></a>传输层时间参数</h1><p><strong>BS</strong> 与 <strong>STmin</strong> 的大小能够用来评估接收方的接收能力，如果都为0，表示接收方接收能力最强，同时这两个参数会体现在流控帧中。</p>
+<p><img src="https://pic3.zhimg.com/v2-dfecacf53cf5f9d46ebe2bc73e3ebbf2_1440w.jpg" alt="img" title="流控帧结构"></p>
+<p><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130143059117.png" alt="image-20261130143059117" title="传输层时间参数典型应用"></p>
+<ul>
+<li><strong>Block Size</strong> 简称 <strong>BS</strong>，表示接收方在发送流控帧之后，发送方被允许连续发送的最大连续帧数目。如果该值为0，则表示发送连续帧没有限制，如果值为 5，表示发送方最多能连续发送 5 帧 CF 就会继续收到接收方的流控帧。</li>
+<li><strong>STmin</strong>， 接收方发送流控帧之后，发送方发送的连续帧之间的时间最小间隔。如果值为 0，表示对于发送方发送CF的最小时间没有要求。</li>
+</ul>
+<h1 id="会话层时间参数"><a href="#会话层时间参数" class="headerlink" title="会话层时间参数"></a>会话层时间参数</h1><p>包括 <strong>S3Client  S3Server</strong>。</p>
+<ul>
+<li><p>S3Client: 诊断工具为了保持非默认会话模式而发送 $3E 服务请求报文的时间间隔，最小值2000ms。</p>
+</li>
+<li><p>S3Server: 有时也称为 S3Timeout，表示 ECU 未接收到任意诊断报文时维持在非默认会话下的时间间隔。</p>
+<p><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130142922639.png" alt="image-20261130142922639" title="会话层时间参数"></p>
+<p><img src="C:\Users\Fenghua\AppData\Roaming\Typora\typora-user-images\image-20261130143357457.png" alt="image-20261130143357457" title="会话层时间参数典型应用"></p>
+</li>
+</ul>
+<h1 id="应用层时间参数"><a href="#应用层时间参数" class="headerlink" title="应用层时间参数"></a>应用层时间参数</h1><ul>
+<li><p><strong>P2 Client：</strong>诊断工具成功发送诊断报文请求之后，等待 ECU 回复诊断响应的时间间隔。</p>
+</li>
+<li><p><strong>P2* Client：</strong>诊断工具接收到 NRC 0x78 之后继续等待 ECU 响应的时间间隔。</p>
+</li>
+<li><p><strong>P2Server_max ：</strong>ECU 在收到请求和给出响应之间的这个时间间隔，它描述了 ECU 的反应速度。</p>
+</li>
+<li><p><strong>P2* Server_max：</strong>ECU 发送 NRC 0x78 之后继续发送 下帧诊断响应报文的时间间隔。</p>
+</li>
+<li><p><strong>P3 Client Phys：</strong>诊断工具成功发送物理寻址诊断请求之后，且无需 ECU  回复继续发送下次物理寻址诊断请求的最小时间间隔。</p>
+</li>
+<li><p><strong>P3 Client Func：</strong>诊断工具成功发送功能寻址之后再次发送功能寻址的最小时间间隔。</p>
+</li>
+</ul>
+]]></content>
+      <categories>
+        <category>Automotive</category>
+      </categories>
+      <tags>
+        <tag>UDS</tag>
+      </tags>
+  </entry>
 </search>
